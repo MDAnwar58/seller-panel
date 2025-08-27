@@ -1,0 +1,1020 @@
+<!-- component -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>Admin Panel</title>
+
+</head>
+
+<body>
+
+    <!-- component -->
+    <div>
+        <!-- Navbar section start  -->
+        <nav
+            class="fixed top-0 z-50 w-full bg-[#f0f2ff] border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 ">
+            <div class="px-3 py-3 lg:px-5 lg:pl-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-start">
+                        <button id="toggleSidebarMobile" aria-expanded="true" aria-controls="sidebar"
+                            class="lg:hidden mr-2 text-gray-600 hover:text-gray-900 cursor-pointer p-2 hover:bg-gray-100 focus:bg-gray-100 focus:ring-2 focus:ring-gray-100 rounded">
+                            <svg id="toggleSidebarMobileHamburger" class="w-6 h-6" fill="currentColor"
+                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                            <svg id="toggleSidebarMobileClose" class="w-6 h-6 hidden" fill="currentColor"
+                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </button>
+                        <a href="#" class="text-xl font-bold flex items-center lg:ml-2.5">
+                            <img src="../public/logo.png" alt="" class="w-[157.08px] h-auto" />
+                        </a>
+
+                    </div>
+
+                    <!-- toggle sidebar menu  -->
+
+                    <div class="flex items-center ">
+                        <button id="toggleSidebarMobileSearch" type="button"
+                            class="lg:hidden text-gray-500 hover:text-gray-900 hover:bg-gray-100 p-2 rounded-lg">
+
+                        </button>
+
+                        <!-- User Profile information  -->
+
+                        <div class="hidden lg:flex items-center pr-5">
+                            <div class="flex items-center">
+                                <button type="button"
+                                    class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+                                    aria-expanded="false" data-dropdown-toggle="dropdown-user">
+                                    <span class="sr-only">Open user menu</span>
+                                    <img class="w-[44px] h-[44px] rounded-full border-1 border-solid border-[#4285f4] border"
+                                        src="../public/user.png" alt="user photo" />
+                                </button>
+                                <div
+                                    class="ps-3 text-[#000000] text-left font-['Raleway-Bold',_sans-serif] text-base font-bold relative">
+                                    Hi,Naimul
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden lg:flex gap-4 justify-center">
+                            <img class="w-6 h-6" src="/public/Group 1171276951.png" alt="">
+                            <img class="w-6 h-6" src="/public/mingcute_notification-fill.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- navbar exit  -->
+
+        <div class="flex overflow-hidden bg-white pt-16">
+
+            <!-- Dashboard sidebar start  -->
+
+            <aside id="sidebar"
+                class="fixed hidden z-20  top-0 left-0 pt-[4.5rem] w-[22.5rem] flex lg:flex flex-shrink-0 flex-col  transition-width duration-75"
+                aria-label="Sidebar">
+                <div class="relative flex-1 flex flex-col min-h-0 border-r border-gray-200 bg-white pt-0">
+                    <div class="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto">
+                        <div class="flex-1 px-3 bg-white divide-y space-y-1">
+                            <ul class="space-y-2 pb-2">
+
+                                <!-- dashboard list menu  -->
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
+                                            <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Dashboard</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Products</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Orders</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Inventory</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Messages</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Reviews</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Analytics</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Subscriptions</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Advertising</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Settings</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Company</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6 text-gray-500 flex-shrink-0 group-hover:text-gray-900 transition duration-75"
+                                            fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd"
+                                                d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Support</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Dashboard side bar exit  -->
+            <div class="bg-gray-900 opacity-50 hidden fixed inset-0 z-10" id="sidebarBackdrop"></div>
+            <div id="main-content" class=" w-full  relative overflow-y-auto lg:ml-[22.5rem]">
+                <main>
+                    <div class="pt-6 px-4 mx-auto">
+
+
+                        <div class="bg-[rgba(255,255,255,0.70)] rounded-[20px] h-[91px] flex justify-between items-center mb-2 px-5 "
+                            style="
+                            box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                              1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                          ">
+
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class=" text-[#2F2F2F] font-bold  bg-[rgba(152,176,238,0.80)] rounded-[50%] w-[46px] h-[46px]  flex text-4xl items-center justify-center border  border-[rgba(66,133,244,0.60)] ">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M2.00008 8.08008C2.00008 7.5499 1.57027 7.12008 1.04008 7.12008C0.509889 7.12008 0.0800781 7.5499 0.0800781 8.08008H2.00008ZM8.72008 19.9201C9.25025 19.9201 9.68008 19.4903 9.68008 18.9601C9.68008 18.4299 9.25025 18.0001 8.72008 18.0001V19.9201ZM0.0800781 8.08008C0.0800781 8.61025 0.509889 9.04008 1.04008 9.04008C1.57027 9.04008 2.00008 8.61025 2.00008 8.08008H0.0800781ZM8.72008 2.00008C9.25025 2.00008 9.68008 1.57027 9.68008 1.04008C9.68008 0.509889 9.25025 0.0800781 8.72008 0.0800781V2.00008ZM1.04008 7.12008C0.509889 7.12008 0.0800781 7.5499 0.0800781 8.08008C0.0800781 8.61025 0.509889 9.04008 1.04008 9.04008V7.12008ZM8.72008 9.04008C9.25025 9.04008 9.68008 8.61025 9.68008 8.08008C9.68008 7.5499 9.25025 7.12008 8.72008 7.12008V9.04008ZM7.76008 8.08008C7.76008 8.61025 8.1899 9.04008 8.72008 9.04008C9.25025 9.04008 9.68008 8.61025 9.68008 8.08008H7.76008ZM9.68008 1.04008C9.68008 0.509889 9.25025 0.0800781 8.72008 0.0800781C8.1899 0.0800781 7.76008 0.509889 7.76008 1.04008H9.68008ZM9.68008 8.08008C9.68008 7.5499 9.25025 7.12008 8.72008 7.12008C8.1899 7.12008 7.76008 7.5499 7.76008 8.08008H9.68008ZM7.76008 12.5601C7.76008 13.0903 8.1899 13.5201 8.72008 13.5201C9.25025 13.5201 9.68008 13.0903 9.68008 12.5601H7.76008ZM8.72008 18.0001C8.1899 18.0001 7.76008 18.4299 7.76008 18.9601C7.76008 19.4903 8.1899 19.9201 8.72008 19.9201V18.0001ZM19.9201 12.5601C19.9201 12.0299 19.4903 11.6001 18.9601 11.6001C18.4299 11.6001 18.0001 12.0299 18.0001 12.5601H19.9201ZM7.76008 18.9601C7.76008 19.4903 8.1899 19.9201 8.72008 19.9201C9.25025 19.9201 9.68008 19.4903 9.68008 18.9601H7.76008ZM9.68008 12.5601C9.68008 12.0299 9.25025 11.6001 8.72008 11.6001C8.1899 11.6001 7.76008 12.0299 7.76008 12.5601H9.68008ZM8.72008 0.0800781C8.1899 0.0800781 7.76008 0.509889 7.76008 1.04008C7.76008 1.57027 8.1899 2.00008 8.72008 2.00008V0.0800781ZM18.0001 12.5601C18.0001 13.0903 18.4299 13.5201 18.9601 13.5201C19.4903 13.5201 19.9201 13.0903 19.9201 12.5601H18.0001ZM18.9601 13.5201C19.4903 13.5201 19.9201 13.0903 19.9201 12.5601C19.9201 12.0299 19.4903 11.6001 18.9601 11.6001V13.5201ZM8.72008 11.6001C8.1899 11.6001 7.76008 12.0299 7.76008 12.5601C7.76008 13.0903 8.1899 13.5201 8.72008 13.5201V11.6001ZM0.0800781 8.08008V13.8401H2.00008V8.08008H0.0800781ZM0.0800781 13.8401C0.0800781 17.198 2.80219 19.9201 6.16008 19.9201V18.0001C3.86257 18.0001 2.00008 16.1376 2.00008 13.8401H0.0800781ZM6.16008 19.9201H8.72008V18.0001H6.16008V19.9201ZM2.00008 8.08008V6.16008H0.0800781V8.08008H2.00008ZM2.00008 6.16008C2.00008 3.86257 3.86257 2.00008 6.16008 2.00008V0.0800781C2.80219 0.0800781 0.0800781 2.80219 0.0800781 6.16008H2.00008ZM6.16008 2.00008H8.72008V0.0800781H6.16008V2.00008ZM1.04008 9.04008H8.72008V7.12008H1.04008V9.04008ZM9.68008 8.08008V1.04008H7.76008V8.08008H9.68008ZM7.76008 8.08008V12.5601H9.68008V8.08008H7.76008ZM8.72008 19.9201H13.8401V18.0001H8.72008V19.9201ZM13.8401 19.9201C17.198 19.9201 19.9201 17.198 19.9201 13.8401H18.0001C18.0001 16.1376 16.1376 18.0001 13.8401 18.0001V19.9201ZM19.9201 13.8401V12.5601H18.0001V13.8401H19.9201ZM9.68008 18.9601V12.5601H7.76008V18.9601H9.68008ZM8.72008 2.00008H13.8401V0.0800781H8.72008V2.00008ZM13.8401 2.00008C16.1376 2.00008 18.0001 3.86257 18.0001 6.16008H19.9201C19.9201 2.80219 17.198 0.0800781 13.8401 0.0800781V2.00008ZM18.0001 6.16008V12.5601H19.9201V6.16008H18.0001ZM18.9601 11.6001H8.72008V13.5201H18.9601V11.6001Z"
+                                        fill="#2F2F2F" />
+                                </svg>
+                                </div>
+                                <h2
+                                    class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-2xl font-bold">
+                                    Dashboard </h2>
+
+
+                            </div>
+                           
+                        </div>
+                        <div class="mt-6 w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <div class="bg-[#ffffff] rounded-2xl w-full h-[119px] flex items-center p-5" style="
+                                                        box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                                          1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                                      ">
+                                <div class="flex items-center gap-3">
+                                    <!-- <div
+                                                                    class=" text-white font-bold bg-[#98B0EEAD] h-[72px] w-[72px] flex  items-center justify-center rounded-md">
+                                                                    <svg class="w-[30px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                                        <g id="SVGRepo_iconCarrier">
+                                                                            <circle cx="10" cy="6" r="4" stroke="#1C274C" stroke-width="1.5">
+                                                                            </circle>
+                                                                            <path d="M19 2C19 2 21 3.2 21 6C21 8.8 19 10 19 10" stroke="#1C274C" stroke-width="1.5"
+                                                                                stroke-linecap="round">
+                                                                            </path>
+                                                                            <path d="M17 4C17 4 18 4.6 18 6C18 7.4 17 8 17 8" stroke="#1C274C" stroke-width="1.5"
+                                                                                stroke-linecap="round">
+                                                                            </path>
+                                                                            <path
+                                                                                d="M17.9975 18C18 17.8358 18 17.669 18 17.5C18 15.0147 14.4183 13 10 13C5.58172 13 2 15.0147 2 17.5C2 19.9853 2 22 10 22C12.231 22 13.8398 21.8433 15 21.5634"
+                                                                                stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path>
+                                                                        </g>
+                                                                    </svg>
+                                                                </div> -->
+                            
+                                    <div class="rounded-none flex items-center ">
+                                       
+                                        <svg width="68" height="67" viewBox="0 0 68 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g filter="url(#filter0_b_1_932)">
+                                                <path
+                                                    d="M32.1258 4.18438L14.776 0.531792C6.62397 -1.18443 -0.753651 5.72444 0.424493 13.9715L2.90042 31.3029C3.06123 32.4286 3.06123 33.5714 2.90042 34.6971L0.297745 52.9158C-0.844043 60.9083 6.07383 67.7252 14.0487 66.466L32.7373 63.5152C33.9996 63.3159 35.2856 63.3195 36.5467 63.5258L53.8715 66.3608C61.8669 67.6691 68.8345 60.8416 67.6887 52.8212L65.0996 34.6971C64.9388 33.5714 64.9388 32.4286 65.0996 31.3029L67.5565 14.1043C68.7399 5.82047 61.2948 -1.10068 53.1191 0.6831L37.1559 4.16597C35.4994 4.52741 33.785 4.53368 32.1258 4.18438Z"
+                                                    fill="#98B0EE" fill-opacity="0.68" />
+                                            </g>
+                                            <defs>
+                                                <filter id="filter0_b_1_932" x="-79.5262" y="-79.4319" width="227.039" height="225.749"
+                                                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                                    <feGaussianBlur in="BackgroundImageFix" stdDeviation="39.85" />
+                                                    <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1_932" />
+                                                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1_932" result="shape" />
+                                                </filter>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                            
+                                    <div class="flex-shrink-0">
+                                        <p
+                                            class="text-[#1ec94c] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative w-10 h-3">
+                                            +14.56%</p>
+                                        <span
+                                            class="text-[#515151] text-left font-['Arial-Bold',_sans-serif] text-[32px] font-bold relative w-[102px] h-[39px]">
+                                            15,000</span>
+                                        <h3
+                                            class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium relative w-[52px] h-[13px]">
+                                            Total Sell</h3>
+                                    </div>
+                            
+                                </div>
+                            </div>
+                            <div class="bg-[#ffffff] rounded-2xl w-full h-[119px] flex items-center p-5" style="
+                                                        box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                                          1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                                      ">
+                                <div class="flex items-center gap-3">
+                                    <!-- <div
+                                                                    class=" text-white font-bold bg-[#98B0EEAD] h-[72px] w-[72px] flex  items-center justify-center rounded-md">
+                                                                    <svg class="w-[30px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                                        <g id="SVGRepo_iconCarrier">
+                                                                            <circle cx="10" cy="6" r="4" stroke="#1C274C" stroke-width="1.5">
+                                                                            </circle>
+                                                                            <path d="M19 2C19 2 21 3.2 21 6C21 8.8 19 10 19 10" stroke="#1C274C" stroke-width="1.5"
+                                                                                stroke-linecap="round">
+                                                                            </path>
+                                                                            <path d="M17 4C17 4 18 4.6 18 6C18 7.4 17 8 17 8" stroke="#1C274C" stroke-width="1.5"
+                                                                                stroke-linecap="round">
+                                                                            </path>
+                                                                            <path
+                                                                                d="M17.9975 18C18 17.8358 18 17.669 18 17.5C18 15.0147 14.4183 13 10 13C5.58172 13 2 15.0147 2 17.5C2 19.9853 2 22 10 22C12.231 22 13.8398 21.8433 15 21.5634"
+                                                                                stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path>
+                                                                        </g>
+                                                                    </svg>
+                                                                </div> -->
+                            
+                                    <div class="rounded-none w-[72px] h-[72px] relative overflow-visible">
+                            
+                                        <svg width="68" height="67" viewBox="0 0 68 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g filter="url(#filter0_b_1_932)">
+                                                <path
+                                                    d="M32.1258 4.18438L14.776 0.531792C6.62397 -1.18443 -0.753651 5.72444 0.424493 13.9715L2.90042 31.3029C3.06123 32.4286 3.06123 33.5714 2.90042 34.6971L0.297745 52.9158C-0.844043 60.9083 6.07383 67.7252 14.0487 66.466L32.7373 63.5152C33.9996 63.3159 35.2856 63.3195 36.5467 63.5258L53.8715 66.3608C61.8669 67.6691 68.8345 60.8416 67.6887 52.8212L65.0996 34.6971C64.9388 33.5714 64.9388 32.4286 65.0996 31.3029L67.5565 14.1043C68.7399 5.82047 61.2948 -1.10068 53.1191 0.6831L37.1559 4.16597C35.4994 4.52741 33.785 4.53368 32.1258 4.18438Z"
+                                                    fill="#98B0EE" fill-opacity="0.68" />
+                                            </g>
+                                            <defs>
+                                                <filter id="filter0_b_1_932" x="-79.5262" y="-79.4319" width="227.039" height="225.749"
+                                                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                                    <feGaussianBlur in="BackgroundImageFix" stdDeviation="39.85" />
+                                                    <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1_932" />
+                                                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1_932" result="shape" />
+                                                </filter>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                            
+                                    <div class="flex-shrink-0">
+                                        <p
+                                            class="text-[#1ec94c] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative w-10 h-3">
+                                            +14.56%</p>
+                                        <span
+                                            class="text-[#515151] text-left font-['Arial-Bold',_sans-serif] text-[32px] font-bold relative w-[102px] h-[39px]">
+                                            15,000</span>
+                                        <h3
+                                            class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium relative w-[52px] h-[13px]">
+                                            Total Sell</h3>
+                                    </div>
+                            
+                                </div>
+                            </div>
+                            <div class="bg-[#ffffff] rounded-2xl w-full h-[119px] flex items-center p-5" style="
+                                                        box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                                          1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                                      ">
+                                <div class="flex items-center gap-3">
+                                    <!-- <div
+                                                                    class=" text-white font-bold bg-[#98B0EEAD] h-[72px] w-[72px] flex  items-center justify-center rounded-md">
+                                                                    <svg class="w-[30px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                                        <g id="SVGRepo_iconCarrier">
+                                                                            <circle cx="10" cy="6" r="4" stroke="#1C274C" stroke-width="1.5">
+                                                                            </circle>
+                                                                            <path d="M19 2C19 2 21 3.2 21 6C21 8.8 19 10 19 10" stroke="#1C274C" stroke-width="1.5"
+                                                                                stroke-linecap="round">
+                                                                            </path>
+                                                                            <path d="M17 4C17 4 18 4.6 18 6C18 7.4 17 8 17 8" stroke="#1C274C" stroke-width="1.5"
+                                                                                stroke-linecap="round">
+                                                                            </path>
+                                                                            <path
+                                                                                d="M17.9975 18C18 17.8358 18 17.669 18 17.5C18 15.0147 14.4183 13 10 13C5.58172 13 2 15.0147 2 17.5C2 19.9853 2 22 10 22C12.231 22 13.8398 21.8433 15 21.5634"
+                                                                                stroke="#1C274C" stroke-width="1.5" stroke-linecap="round"></path>
+                                                                        </g>
+                                                                    </svg>
+                                                                </div> -->
+                            
+                                    <div class="rounded-none w-[72px] h-[72px] relative overflow-visible">
+                            
+                                        <svg width="68" height="67" viewBox="0 0 68 67" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g filter="url(#filter0_b_1_932)">
+                                                <path
+                                                    d="M32.1258 4.18438L14.776 0.531792C6.62397 -1.18443 -0.753651 5.72444 0.424493 13.9715L2.90042 31.3029C3.06123 32.4286 3.06123 33.5714 2.90042 34.6971L0.297745 52.9158C-0.844043 60.9083 6.07383 67.7252 14.0487 66.466L32.7373 63.5152C33.9996 63.3159 35.2856 63.3195 36.5467 63.5258L53.8715 66.3608C61.8669 67.6691 68.8345 60.8416 67.6887 52.8212L65.0996 34.6971C64.9388 33.5714 64.9388 32.4286 65.0996 31.3029L67.5565 14.1043C68.7399 5.82047 61.2948 -1.10068 53.1191 0.6831L37.1559 4.16597C35.4994 4.52741 33.785 4.53368 32.1258 4.18438Z"
+                                                    fill="#98B0EE" fill-opacity="0.68" />
+                                            </g>
+                                            <defs>
+                                                <filter id="filter0_b_1_932" x="-79.5262" y="-79.4319" width="227.039" height="225.749"
+                                                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                                    <feGaussianBlur in="BackgroundImageFix" stdDeviation="39.85" />
+                                                    <feComposite in2="SourceAlpha" operator="in" result="effect1_backgroundBlur_1_932" />
+                                                    <feBlend mode="normal" in="SourceGraphic" in2="effect1_backgroundBlur_1_932" result="shape" />
+                                                </filter>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                            
+                                    <div class="flex-shrink-0">
+                                        <p
+                                            class="text-[#1ec94c] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative w-10 h-3">
+                                            +14.56%</p>
+                                        <span
+                                            class="text-[#515151] text-left font-['Arial-Bold',_sans-serif] text-[32px] font-bold relative w-[102px] h-[39px]">
+                                            15,000</span>
+                                        <h3
+                                            class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium relative w-[52px] h-[13px]">
+                                            Total Sell</h3>
+                                    </div>
+                            
+                                </div>
+                            </div>
+                           
+                        
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5 mb-5">
+                            <div class="rounded-md lg:col-span-2">
+
+                                <div class="bg-[#ffffff] rounded-[20px]   mt-2 p-5" style="
+                                    box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                      1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                  ">
+                                    <div>
+                                        <h1
+                                           class="text-[#2f2f2f] text-left font-['Raleway-Medium',_sans-serif] text-sm font-medium relative"
+                                                    >
+                                                    Conversition In This Year</h1>                                     
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-[#ffffff] rounded-[20px] h-[378px] p-3" style="
+                                box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                  1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                              ">
+                                <div class="flex justify-between items-center mb-4">
+                                    <div   class="text-left font-['Raleway-Medium',_sans-serif] text-sm font-medium relative w-[158px]"
+                                        style="
+                                            background: linear-gradient(
+                                            90deg,
+                                            rgba(66, 133, 244, 1) 0%,
+                                            rgba(38, 77, 142, 1) 100%
+                                            );
+                                            background-clip: text;
+                                            -webkit-background-clip: text;
+                                            -webkit-text-fill-color: transparent;
+                                        "
+                                        >
+                                        Top selling Products</div>
+
+                                        
+
+                                    <div class="bg-[#e9e9e9] rounded-lg w-[95px] flex justify-center items-center h-7">
+                                        <button type="button" class="dropdown-toggle flex gap-2 text-xs font-bold text-[#515151] "><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0_1_1220)">
+                                                <path
+                                                    d="M13.3333 7.5555H8.44444V2.66661C8.44444 2.54874 8.39761 2.43569 8.31426 2.35234C8.23091 2.26899 8.11787 2.22217 7.99999 2.22217C7.88212 2.22217 7.76907 2.26899 7.68572 2.35234C7.60237 2.43569 7.55555 2.54874 7.55555 2.66661V7.5555H2.66666C2.54879 7.5555 2.43574 7.60233 2.35239 7.68568C2.26904 7.76903 2.22222 7.88207 2.22222 7.99995C2.22002 8.05771 2.23024 8.11527 2.25217 8.16875C2.2741 8.22223 2.30724 8.27039 2.34936 8.30998C2.39148 8.34957 2.44159 8.37967 2.49633 8.39826C2.55106 8.41684 2.60914 8.42348 2.66666 8.41772H7.55555V13.3333C7.55555 13.4512 7.60237 13.5642 7.68572 13.6475C7.76907 13.7309 7.88212 13.7777 7.99999 13.7777C8.11787 13.7777 8.23091 13.7309 8.31426 13.6475C8.39761 13.5642 8.44444 13.4512 8.44444 13.3333V8.44439H13.3333C13.4512 8.44439 13.5642 8.39757 13.6476 8.31422C13.7309 8.23087 13.7778 8.11782 13.7778 7.99995C13.7778 7.88207 13.7309 7.76903 13.6476 7.68568C13.5642 7.60233 13.4512 7.5555 13.3333 7.5555Z"
+                                                    fill="#515151" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_1_1220">
+                                                    <rect width="16" height="16" fill="white" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg> Add New</button>
+                                
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-3 bg-[rgba(152,176,238,0.05)] rounded-[14px] shadow  ">
+                                    <div class="flex items-center justify-between gap-1 p-2">
+                                        <div class=" h-[78px] w-[78px] rounded-[10px]">
+                                            <img class="" src="/public/Rectangle 40616.png" alt="">
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            <p   class="text-[#2f2f2f] text-left font-['Raleway-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                >
+                                                Category</p>
+                                            <p class="text-[#2f2f2f] pb-1 text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium relative"
+                                                        >
+                                                        Lorem Ipsum</p>
+                                            <p  class="text-[#515151]  text-left font-['Arial-Regular',_sans-serif] text-[8px] leading-[11px] font-normal relative w-[118px] h-5"
+                                                >
+                                                Lorem ipsum dolor sit amitLorem ipsum dolor sit amit</p>
+                                            <h3  class="text-[#2f2f2f] mt-1 text-left font-['Arial-Regular',_sans-serif] text-xs font-normal "
+                                                    >
+                                                    BDT: 000</h3>
+                                        </div>
+                                        <div class="flex flex-col items-end gap-2">
+                                            <button class="rounded-[50%] w-4 h-4 flex items-center justify-center text-[#ffffff]  font-['Arial-Bold',_sans-serif] text-[8px] font-bold"
+                                                style="
+                                                    background: linear-gradient(
+                                                    180deg,
+                                                    rgba(66, 133, 244, 1) 0%,
+                                                    rgba(85, 118, 179, 1) 100%
+                                                    );
+                                                ">1</button>
+                                                
+                                                   <p  class="text-[#4285f4] text-left font-['Arial-Regular',_sans-serif] text-[6px] font-normal "
+                                                    >
+                                                    1 setMin. order</p>
+                                            <button class=" rounded-lg w-[56.22px] h-[23px] text-[#ffffff] font-['Raleway-Bold',_sans-serif] text-[8px] font-bold flex gap-2 items-center justify-center"
+                                                        style="
+                                                            background: linear-gradient(
+                                                            180deg,
+                                                            rgba(66, 133, 244, 1) 0%,
+                                                            rgba(85, 118, 179, 1) 100%
+                                                            );
+                                                            box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                                            1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                                        "><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path
+                                                                d="M10.2907 11.96H1.70805C1.26602 11.96 0.842098 11.7844 0.529537 11.4719C0.216977 11.1593 0.0413818 10.7354 0.0413818 10.2933V1.71134C0.0413818 1.26932 0.216977 0.845394 0.529537 0.532833C0.842098 0.220272 1.26602 0.0446777 1.70805 0.0446777H10.2907C10.7327 0.0446777 11.1567 0.220272 11.4692 0.532833C11.7818 0.845394 11.9574 1.26932 11.9574 1.71134V10.2933C11.9574 10.7354 11.7818 11.1593 11.4692 11.4719C11.1567 11.7844 10.7327 11.96 10.2907 11.96ZM1.70805 0.711344C1.44283 0.711344 1.18848 0.816701 1.00094 1.00424C0.813405 1.19177 0.708048 1.44613 0.708048 1.71134V10.2933C0.708048 10.5586 0.813405 10.8129 1.00094 11.0005C1.18848 11.188 1.44283 11.2933 1.70805 11.2933H10.2907C10.5559 11.2933 10.8103 11.188 10.9978 11.0005C11.1854 10.8129 11.2907 10.5586 11.2907 10.2933V1.71134C11.2907 1.44613 11.1854 1.19177 10.9978 1.00424C10.8103 0.816701 10.5559 0.711344 10.2907 0.711344H1.70805Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M2.36275 3.52458C2.27435 3.52458 2.18956 3.48946 2.12705 3.42695C2.06454 3.36443 2.02942 3.27965 2.02942 3.19124C2.02942 3.10284 2.06454 3.01805 2.12705 2.95554C2.18956 2.89303 2.27435 2.85791 2.36275 2.85791H6.00009C6.08849 2.85791 6.17328 2.89303 6.23579 2.95554C6.2983 3.01805 6.33342 3.10284 6.33342 3.19124C6.33342 3.27965 6.2983 3.36443 6.23579 3.42695C6.17328 3.48946 6.08849 3.52458 6.00009 3.52458H2.36275Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M4.18075 6.33341C4.09234 6.33341 4.00756 6.2983 3.94504 6.23578C3.88253 6.17327 3.84741 6.08849 3.84741 6.00008C3.84741 5.91168 3.88253 5.82689 3.94504 5.76438C4.00756 5.70187 4.09234 5.66675 4.18075 5.66675H7.81675C7.90515 5.66675 7.98994 5.70187 8.05245 5.76438C8.11496 5.82689 8.15008 5.91168 8.15008 6.00008C8.15008 6.08849 8.11496 6.17327 8.05245 6.23578C7.98994 6.2983 7.90515 6.33341 7.81675 6.33341H4.18075Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M6.00008 9.14933C5.91168 9.14933 5.82689 9.11421 5.76438 9.0517C5.70187 8.98919 5.66675 8.90441 5.66675 8.816C5.66675 8.72759 5.70187 8.64281 5.76438 8.5803C5.82689 8.51778 5.91168 8.48267 6.00008 8.48267H9.63675C9.72515 8.48267 9.80994 8.51778 9.87245 8.5803C9.93496 8.64281 9.97008 8.72759 9.97008 8.816C9.97008 8.90441 9.93496 8.98919 9.87245 9.0517C9.80994 9.11421 9.72515 9.14933 9.63675 9.14933H6.00008Z"
+                                                                fill="white" />
+                                                        </svg>
+                                                    View</button>
+                                        </div>
+                                
+                                    </div>
+                                </div>
+                                <div class="mt-3 bg-[rgba(152,176,238,0.05)] rounded-[14px] shadow  ">
+                                    <div class="flex items-center justify-between gap-1 p-2">
+                                        <div class=" h-[78px] w-[78px] rounded-[10px]">
+                                            <img class="" src="/public/Rectangle 40616.png" alt="">
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            <p   class="text-[#2f2f2f] text-left font-['Raleway-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                >
+                                                Category</p>
+                                            <p class="text-[#2f2f2f] pb-1 text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium relative"
+                                                        >
+                                                        Lorem Ipsum</p>
+                                            <p  class="text-[#515151]  text-left font-['Arial-Regular',_sans-serif] text-[8px] leading-[11px] font-normal relative w-[118px] h-5"
+                                                >
+                                                Lorem ipsum dolor sit amitLorem ipsum dolor sit amit</p>
+                                            <h3  class="text-[#2f2f2f] mt-1 text-left font-['Arial-Regular',_sans-serif] text-xs font-normal "
+                                                    >
+                                                    BDT: 000</h3>
+                                        </div>
+                                        <div class="flex flex-col items-end gap-2">
+                                            <button class="rounded-[50%] w-4 h-4 flex items-center justify-center text-[#ffffff]  font-['Arial-Bold',_sans-serif] text-[8px] font-bold"
+                                                style="
+                                                    background: linear-gradient(
+                                                    180deg,
+                                                    rgba(66, 133, 244, 1) 0%,
+                                                    rgba(85, 118, 179, 1) 100%
+                                                    );
+                                                ">2</button>
+                                                
+                                                   <p  class="text-[#4285f4] text-left font-['Arial-Regular',_sans-serif] text-[6px] font-normal "
+                                                    >
+                                                    1 setMin. order</p>
+                                            <button class=" rounded-lg w-[56.22px] h-[23px] text-[#ffffff] font-['Raleway-Bold',_sans-serif] text-[8px] font-bold flex gap-2 items-center justify-center"
+                                                        style="
+                                                            background: linear-gradient(
+                                                            180deg,
+                                                            rgba(66, 133, 244, 1) 0%,
+                                                            rgba(85, 118, 179, 1) 100%
+                                                            );
+                                                            box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                                            1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                                        "><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path
+                                                                d="M10.2907 11.96H1.70805C1.26602 11.96 0.842098 11.7844 0.529537 11.4719C0.216977 11.1593 0.0413818 10.7354 0.0413818 10.2933V1.71134C0.0413818 1.26932 0.216977 0.845394 0.529537 0.532833C0.842098 0.220272 1.26602 0.0446777 1.70805 0.0446777H10.2907C10.7327 0.0446777 11.1567 0.220272 11.4692 0.532833C11.7818 0.845394 11.9574 1.26932 11.9574 1.71134V10.2933C11.9574 10.7354 11.7818 11.1593 11.4692 11.4719C11.1567 11.7844 10.7327 11.96 10.2907 11.96ZM1.70805 0.711344C1.44283 0.711344 1.18848 0.816701 1.00094 1.00424C0.813405 1.19177 0.708048 1.44613 0.708048 1.71134V10.2933C0.708048 10.5586 0.813405 10.8129 1.00094 11.0005C1.18848 11.188 1.44283 11.2933 1.70805 11.2933H10.2907C10.5559 11.2933 10.8103 11.188 10.9978 11.0005C11.1854 10.8129 11.2907 10.5586 11.2907 10.2933V1.71134C11.2907 1.44613 11.1854 1.19177 10.9978 1.00424C10.8103 0.816701 10.5559 0.711344 10.2907 0.711344H1.70805Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M2.36275 3.52458C2.27435 3.52458 2.18956 3.48946 2.12705 3.42695C2.06454 3.36443 2.02942 3.27965 2.02942 3.19124C2.02942 3.10284 2.06454 3.01805 2.12705 2.95554C2.18956 2.89303 2.27435 2.85791 2.36275 2.85791H6.00009C6.08849 2.85791 6.17328 2.89303 6.23579 2.95554C6.2983 3.01805 6.33342 3.10284 6.33342 3.19124C6.33342 3.27965 6.2983 3.36443 6.23579 3.42695C6.17328 3.48946 6.08849 3.52458 6.00009 3.52458H2.36275Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M4.18075 6.33341C4.09234 6.33341 4.00756 6.2983 3.94504 6.23578C3.88253 6.17327 3.84741 6.08849 3.84741 6.00008C3.84741 5.91168 3.88253 5.82689 3.94504 5.76438C4.00756 5.70187 4.09234 5.66675 4.18075 5.66675H7.81675C7.90515 5.66675 7.98994 5.70187 8.05245 5.76438C8.11496 5.82689 8.15008 5.91168 8.15008 6.00008C8.15008 6.08849 8.11496 6.17327 8.05245 6.23578C7.98994 6.2983 7.90515 6.33341 7.81675 6.33341H4.18075Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M6.00008 9.14933C5.91168 9.14933 5.82689 9.11421 5.76438 9.0517C5.70187 8.98919 5.66675 8.90441 5.66675 8.816C5.66675 8.72759 5.70187 8.64281 5.76438 8.5803C5.82689 8.51778 5.91168 8.48267 6.00008 8.48267H9.63675C9.72515 8.48267 9.80994 8.51778 9.87245 8.5803C9.93496 8.64281 9.97008 8.72759 9.97008 8.816C9.97008 8.90441 9.93496 8.98919 9.87245 9.0517C9.80994 9.11421 9.72515 9.14933 9.63675 9.14933H6.00008Z"
+                                                                fill="white" />
+                                                        </svg>
+                                                    View</button>
+                                        </div>
+                                
+                                    </div>
+                                </div>
+                                <div class="mt-3 bg-[rgba(152,176,238,0.05)] rounded-[14px] shadow  ">
+                                    <div class="flex items-center justify-between gap-1 p-2">
+                                        <div class=" h-[78px] w-[78px] rounded-[10px]">
+                                            <img class="" src="/public/Rectangle 40616.png" alt="">
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            <p   class="text-[#2f2f2f] text-left font-['Raleway-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                >
+                                                Category</p>
+                                            <p class="text-[#2f2f2f] pb-1 text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium relative"
+                                                        >
+                                                        Lorem Ipsum</p>
+                                            <p  class="text-[#515151]  text-left font-['Arial-Regular',_sans-serif] text-[8px] leading-[11px] font-normal relative w-[118px] h-5"
+                                                >
+                                                Lorem ipsum dolor sit amitLorem ipsum dolor sit amit</p>
+                                            <h3  class="text-[#2f2f2f] mt-1 text-left font-['Arial-Regular',_sans-serif] text-xs font-normal "
+                                                    >
+                                                    BDT: 000</h3>
+                                        </div>
+                                        <div class="flex flex-col items-end gap-2">
+                                            <button class="rounded-[50%] w-4 h-4 flex items-center justify-center text-[#ffffff]  font-['Arial-Bold',_sans-serif] text-[8px] font-bold"
+                                                style="
+                                                    background: linear-gradient(
+                                                    180deg,
+                                                    rgba(66, 133, 244, 1) 0%,
+                                                    rgba(85, 118, 179, 1) 100%
+                                                    );
+                                                ">3</button>
+                                                
+                                                   <p  class="text-[#4285f4] text-left font-['Arial-Regular',_sans-serif] text-[6px] font-normal "
+                                                    >
+                                                    1 setMin. order</p>
+                                            <button class=" rounded-lg w-[56.22px] h-[23px] text-[#ffffff] font-['Raleway-Bold',_sans-serif] text-[8px] font-bold flex gap-2 items-center justify-center"
+                                                        style="
+                                                            background: linear-gradient(
+                                                            180deg,
+                                                            rgba(66, 133, 244, 1) 0%,
+                                                            rgba(85, 118, 179, 1) 100%
+                                                            );
+                                                            box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                                            1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                                        "><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path
+                                                                d="M10.2907 11.96H1.70805C1.26602 11.96 0.842098 11.7844 0.529537 11.4719C0.216977 11.1593 0.0413818 10.7354 0.0413818 10.2933V1.71134C0.0413818 1.26932 0.216977 0.845394 0.529537 0.532833C0.842098 0.220272 1.26602 0.0446777 1.70805 0.0446777H10.2907C10.7327 0.0446777 11.1567 0.220272 11.4692 0.532833C11.7818 0.845394 11.9574 1.26932 11.9574 1.71134V10.2933C11.9574 10.7354 11.7818 11.1593 11.4692 11.4719C11.1567 11.7844 10.7327 11.96 10.2907 11.96ZM1.70805 0.711344C1.44283 0.711344 1.18848 0.816701 1.00094 1.00424C0.813405 1.19177 0.708048 1.44613 0.708048 1.71134V10.2933C0.708048 10.5586 0.813405 10.8129 1.00094 11.0005C1.18848 11.188 1.44283 11.2933 1.70805 11.2933H10.2907C10.5559 11.2933 10.8103 11.188 10.9978 11.0005C11.1854 10.8129 11.2907 10.5586 11.2907 10.2933V1.71134C11.2907 1.44613 11.1854 1.19177 10.9978 1.00424C10.8103 0.816701 10.5559 0.711344 10.2907 0.711344H1.70805Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M2.36275 3.52458C2.27435 3.52458 2.18956 3.48946 2.12705 3.42695C2.06454 3.36443 2.02942 3.27965 2.02942 3.19124C2.02942 3.10284 2.06454 3.01805 2.12705 2.95554C2.18956 2.89303 2.27435 2.85791 2.36275 2.85791H6.00009C6.08849 2.85791 6.17328 2.89303 6.23579 2.95554C6.2983 3.01805 6.33342 3.10284 6.33342 3.19124C6.33342 3.27965 6.2983 3.36443 6.23579 3.42695C6.17328 3.48946 6.08849 3.52458 6.00009 3.52458H2.36275Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M4.18075 6.33341C4.09234 6.33341 4.00756 6.2983 3.94504 6.23578C3.88253 6.17327 3.84741 6.08849 3.84741 6.00008C3.84741 5.91168 3.88253 5.82689 3.94504 5.76438C4.00756 5.70187 4.09234 5.66675 4.18075 5.66675H7.81675C7.90515 5.66675 7.98994 5.70187 8.05245 5.76438C8.11496 5.82689 8.15008 5.91168 8.15008 6.00008C8.15008 6.08849 8.11496 6.17327 8.05245 6.23578C7.98994 6.2983 7.90515 6.33341 7.81675 6.33341H4.18075Z"
+                                                                fill="white" />
+                                                            <path
+                                                                d="M6.00008 9.14933C5.91168 9.14933 5.82689 9.11421 5.76438 9.0517C5.70187 8.98919 5.66675 8.90441 5.66675 8.816C5.66675 8.72759 5.70187 8.64281 5.76438 8.5803C5.82689 8.51778 5.91168 8.48267 6.00008 8.48267H9.63675C9.72515 8.48267 9.80994 8.51778 9.87245 8.5803C9.93496 8.64281 9.97008 8.72759 9.97008 8.816C9.97008 8.90441 9.93496 8.98919 9.87245 9.0517C9.80994 9.11421 9.72515 9.14933 9.63675 9.14933H6.00008Z"
+                                                                fill="white" />
+                                                        </svg>
+                                                    View</button>
+                                        </div>
+                                
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                            <div class="bg-white  rounded-lg mb-4 p-2 sm:p-3 h-full"  style="
+                                        box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                        1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                    ">
+                                    
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="text-[#2f2f2f] text-left font-['Raleway-Medium',_sans-serif] text-sm font-medium relative"
+                                        >
+                                        Recent Message</h3>   
+                                    <a href="#"
+                                        class="text-xs flex text-[#4285f4] text-left font-['Raleway-SemiBold',_sans-serif]   font-semibold border-b-2 border-[#4285F4] gap-2 items-center p-1">
+                                        View More  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0_1_1126)">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M0.428572 5.5715C0.191572 5.5715 7.76699e-07 5.76307 7.6634e-07 6.00007C7.55999e-07 6.23664 0.191572 6.42864 0.428571 6.42864L3.42857 6.42864L3.42857 5.5715L0.428572 5.5715ZM12 9.42864L12 2.5715C12 2.09836 11.616 1.71436 11.1429 1.71436L4.28571 1.71436C3.81257 1.71436 3.42857 2.09836 3.42857 2.5715L3.42857 5.5715L9.67971 5.5715L7.43272 3.32449C7.26558 3.15735 7.26558 2.88564 7.43272 2.71849C7.59986 2.55092 7.87157 2.55092 8.03914 2.71849L10.9958 5.67521C11.085 5.76479 11.1231 5.8835 11.1171 6.00007C11.1231 6.11664 11.085 6.23535 10.9958 6.32449L8.03914 9.28165C7.87157 9.44879 7.59986 9.44879 7.43272 9.28165C7.26558 9.1145 7.26558 8.84279 7.43272 8.67522L9.67971 6.42864L3.42857 6.42864L3.42857 9.42864C3.42857 9.90178 3.81257 10.2858 4.28571 10.2858L11.1429 10.2858C11.616 10.2858 12 9.90178 12 9.42864Z"
+                                                    fill="#4285F4" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_1_1126">
+                                                    <rect width="12" height="12" fill="white" transform="translate(12) rotate(90)" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </a>
+                                </div>
+                            
+                                <div class= "flex justify-between items-center gap-2 pl-1 pr-3 bg-[rgba(152,176,238,0.05)] rounded-[20px] w-full h-[69px]"
+                                                style="
+                                                box-shadow: -1px -1px 5px 0px rgba(0, 0, 0, 0.2),
+                                                    1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                                ">
+                                    <div class="flex justify-between gap-4" >
+                                        <div class="flex gap-3 px-2 py-4 font-normal text-gray-900" >
+                                            <div class=" bg-[rgba(193,233,230,0.7)] border border-[#4285f4] rounded-[50%] w-12 h-12 relative flex justify-center items-center"
+ ">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <g clip-path="url(#clip0_1_1137)">
+                                                        <path
+                                                            d="M23.0811 22.0102C23.0183 22.2692 22.8854 22.506 22.6969 22.6945C22.5085 22.883 22.2717 23.0159 22.0126 23.0786C15.3938 24.3038 8.60625 24.3038 1.98741 23.0786C1.72834 23.0159 1.49157 22.883 1.30309 22.6945C1.1146 22.506 0.981695 22.2692 0.918955 22.0102C-0.306318 15.3919 -0.306318 8.60492 0.918955 1.98665C0.981695 1.72758 1.1146 1.4908 1.30309 1.30231C1.49157 1.11382 1.72834 0.980918 1.98741 0.918178C8.60625 -0.307036 15.3938 -0.307036 22.0126 0.918178C22.2717 0.980918 22.5085 1.11382 22.6969 1.30231C22.8854 1.4908 23.0183 1.72758 23.0811 1.98665C24.3064 8.60492 24.3064 15.3919 23.0811 22.0102ZM19.4394 15.9665C18.3369 14.9886 17.0856 14.1928 15.7324 13.6092C16.4522 12.8984 16.9433 11.9889 17.1427 10.9971C17.342 10.0054 17.2406 8.97671 16.8515 8.04299C16.4623 7.10927 15.803 6.31309 14.9583 5.75656C14.1136 5.20002 13.1219 4.9085 12.1104 4.91937C11.0989 4.93025 10.1136 5.24303 9.28106 5.81761C8.4485 6.39218 7.80655 7.20236 7.43754 8.14423C7.06852 9.0861 6.98927 10.1167 7.20993 11.1039C7.4306 12.0912 7.94113 12.99 8.67605 13.6851C7.39518 14.2655 6.20848 15.0345 5.15542 15.9665C0.394293 20.0659 2.77485 22.1156 12.2971 22.1156C21.8194 22.1156 24.2001 20.0659 19.4394 15.9665ZM12.2977 12.5915C11.4736 12.5915 10.8057 12.192 10.8057 11.6988C10.8076 11.6216 10.8254 11.5456 10.8582 11.4756C10.825 11.355 10.8074 11.2307 10.8057 11.1057H11.1896C11.5259 10.9093 11.9085 10.8057 12.298 10.8057C12.6875 10.8057 13.07 10.9093 13.4063 11.1057H13.7902C13.7886 11.2307 13.7709 11.355 13.7377 11.4756C13.7705 11.5456 13.7883 11.6216 13.7902 11.6988C13.7902 12.1903 13.1206 12.5898 12.2971 12.5898L12.2977 12.5915Z"
+                                                            fill="#4285F4" />
+                                                    </g>
+                                                    <defs>
+                                                        <clipPath id="clip0_1_1137">
+                                                            <rect width="24" height="24" fill="white" />
+                                                        </clipPath>
+                                                    </defs>
+                                                </svg>
+                                                <span class="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-[#52ff00] "></span>
+                                            </div>
+                                            <div class="text-base">
+                                                <div class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-base font-bold relative"
+                                                    >
+                                                    Rofiqul Islam</div>
+                                                <div  class="text-[#4d4d4d] text-left font-['Arial-Regular',_sans-serif] text-xs font-normal relative"
+                                                    >
+                                                    Lorem ipsum dolor sit amet consectetur. Elementum massa accumsan nec at non
+                                                    ac................</div>
+                                            </div>
+                            
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center  gap-8">
+                                        <div class="text-right">
+                                            <div class="text-[#2f2f2f] text-right font-['Arial-Bold',_sans-serif] text-xs font-bold relative"
+                                                            >
+                                                            14:47</div>
+                                            <div   class="text-[#2f2f2f] text-right font-['Arial-Bold',_sans-serif] text-xs font-bold relative"
+                                                >
+                                                20 - 07 -24</div>
+                                        </div>
+                                        <div>
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_1_1140)">
+                                                    <path
+                                                        d="M12.0001 2C10.1435 2 8.36306 2.7375 7.05031 4.05025C5.73755 5.36301 5.00005 7.14348 5.00005 9V12.528C5.0002 12.6831 4.96425 12.8362 4.89505 12.975L3.17805 16.408C3.09418 16.5757 3.05457 16.7621 3.063 16.9494C3.07143 17.1368 3.1276 17.3188 3.2262 17.4783C3.32479 17.6379 3.46252 17.7695 3.62632 17.8608C3.79011 17.9521 3.97453 18 4.16205 18H19.8381C20.0256 18 20.21 17.9521 20.3738 17.8608C20.5376 17.7695 20.6753 17.6379 20.7739 17.4783C20.8725 17.3188 20.9287 17.1368 20.9371 16.9494C20.9455 16.7621 20.9059 16.5757 20.8221 16.408L19.1061 12.975C19.0365 12.8362 19.0002 12.6832 19.0001 12.528V9C19.0001 7.14348 18.2626 5.36301 16.9498 4.05025C15.637 2.7375 13.8566 2 12.0001 2ZM12.0001 21C11.3794 21.0003 10.7739 20.8081 10.2671 20.4499C9.76022 20.0917 9.37694 19.5852 9.17005 19H14.8301C14.6232 19.5852 14.2399 20.0917 13.733 20.4499C13.2262 20.8081 12.6207 21.0003 12.0001 21Z"
+                                                        fill="#2F2F2F" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_1_1140">
+                                                        <rect width="24" height="24" fill="white" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class= "flex justify-between items-center gap-2 pl-1 pr-3 mt-3 bg-[rgba(152,176,238,0.05)] rounded-[20px] w-full h-[69px]"
+                                                style="
+                                                box-shadow: -1px -1px 5px 0px rgba(0, 0, 0, 0.2),
+                                                    1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                                ">
+                                    <div class="flex justify-between gap-4" >
+                                        <div class="flex gap-3 px-2 py-4 font-normal text-gray-900" >
+                                            <div class=" bg-[rgba(193,233,230,0.7)] border border-[#4285f4] rounded-[50%] w-12 h-12 relative flex justify-center items-center"
+ ">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <g clip-path="url(#clip0_1_1137)">
+                                                        <path
+                                                            d="M23.0811 22.0102C23.0183 22.2692 22.8854 22.506 22.6969 22.6945C22.5085 22.883 22.2717 23.0159 22.0126 23.0786C15.3938 24.3038 8.60625 24.3038 1.98741 23.0786C1.72834 23.0159 1.49157 22.883 1.30309 22.6945C1.1146 22.506 0.981695 22.2692 0.918955 22.0102C-0.306318 15.3919 -0.306318 8.60492 0.918955 1.98665C0.981695 1.72758 1.1146 1.4908 1.30309 1.30231C1.49157 1.11382 1.72834 0.980918 1.98741 0.918178C8.60625 -0.307036 15.3938 -0.307036 22.0126 0.918178C22.2717 0.980918 22.5085 1.11382 22.6969 1.30231C22.8854 1.4908 23.0183 1.72758 23.0811 1.98665C24.3064 8.60492 24.3064 15.3919 23.0811 22.0102ZM19.4394 15.9665C18.3369 14.9886 17.0856 14.1928 15.7324 13.6092C16.4522 12.8984 16.9433 11.9889 17.1427 10.9971C17.342 10.0054 17.2406 8.97671 16.8515 8.04299C16.4623 7.10927 15.803 6.31309 14.9583 5.75656C14.1136 5.20002 13.1219 4.9085 12.1104 4.91937C11.0989 4.93025 10.1136 5.24303 9.28106 5.81761C8.4485 6.39218 7.80655 7.20236 7.43754 8.14423C7.06852 9.0861 6.98927 10.1167 7.20993 11.1039C7.4306 12.0912 7.94113 12.99 8.67605 13.6851C7.39518 14.2655 6.20848 15.0345 5.15542 15.9665C0.394293 20.0659 2.77485 22.1156 12.2971 22.1156C21.8194 22.1156 24.2001 20.0659 19.4394 15.9665ZM12.2977 12.5915C11.4736 12.5915 10.8057 12.192 10.8057 11.6988C10.8076 11.6216 10.8254 11.5456 10.8582 11.4756C10.825 11.355 10.8074 11.2307 10.8057 11.1057H11.1896C11.5259 10.9093 11.9085 10.8057 12.298 10.8057C12.6875 10.8057 13.07 10.9093 13.4063 11.1057H13.7902C13.7886 11.2307 13.7709 11.355 13.7377 11.4756C13.7705 11.5456 13.7883 11.6216 13.7902 11.6988C13.7902 12.1903 13.1206 12.5898 12.2971 12.5898L12.2977 12.5915Z"
+                                                            fill="#4285F4" />
+                                                    </g>
+                                                    <defs>
+                                                        <clipPath id="clip0_1_1137">
+                                                            <rect width="24" height="24" fill="white" />
+                                                        </clipPath>
+                                                    </defs>
+                                                </svg>
+                                                <span class="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-[#52ff00] "></span>
+                                            </div>
+                                            <div class="text-base">
+                                                <div class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-base font-bold relative"
+                                                    >
+                                                    Rofiqul Islam</div>
+                                                <div  class="text-[#4d4d4d] text-left font-['Arial-Regular',_sans-serif] text-xs font-normal relative"
+                                                    >
+                                                    Lorem ipsum dolor sit amet consectetur. Elementum massa accumsan nec at non
+                                                    ac................</div>
+                                            </div>
+                            
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center  gap-8">
+                                        <div class="text-right">
+                                            <div class="text-[#2f2f2f] text-right font-['Arial-Bold',_sans-serif] text-xs font-bold relative"
+                                                            >
+                                                            14:47</div>
+                                            <div   class="text-[#2f2f2f] text-right font-['Arial-Bold',_sans-serif] text-xs font-bold relative"
+                                                >
+                                                20 - 07 -24</div>
+                                        </div>
+                                        <div>
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_1_1140)">
+                                                    <path
+                                                        d="M12.0001 2C10.1435 2 8.36306 2.7375 7.05031 4.05025C5.73755 5.36301 5.00005 7.14348 5.00005 9V12.528C5.0002 12.6831 4.96425 12.8362 4.89505 12.975L3.17805 16.408C3.09418 16.5757 3.05457 16.7621 3.063 16.9494C3.07143 17.1368 3.1276 17.3188 3.2262 17.4783C3.32479 17.6379 3.46252 17.7695 3.62632 17.8608C3.79011 17.9521 3.97453 18 4.16205 18H19.8381C20.0256 18 20.21 17.9521 20.3738 17.8608C20.5376 17.7695 20.6753 17.6379 20.7739 17.4783C20.8725 17.3188 20.9287 17.1368 20.9371 16.9494C20.9455 16.7621 20.9059 16.5757 20.8221 16.408L19.1061 12.975C19.0365 12.8362 19.0002 12.6832 19.0001 12.528V9C19.0001 7.14348 18.2626 5.36301 16.9498 4.05025C15.637 2.7375 13.8566 2 12.0001 2ZM12.0001 21C11.3794 21.0003 10.7739 20.8081 10.2671 20.4499C9.76022 20.0917 9.37694 19.5852 9.17005 19H14.8301C14.6232 19.5852 14.2399 20.0917 13.733 20.4499C13.2262 20.8081 12.6207 21.0003 12.0001 21Z"
+                                                        fill="#2F2F2F" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_1_1140">
+                                                        <rect width="24" height="24" fill="white" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class= "flex justify-between items-center gap-2 pl-1 pr-3 mt-3 bg-[rgba(152,176,238,0.05)] rounded-[20px] w-full h-[69px]"
+                                                style="
+                                                box-shadow: -1px -1px 5px 0px rgba(0, 0, 0, 0.2),
+                                                    1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                                ">
+                                    <div class="flex justify-between gap-4" >
+                                        <div class="flex gap-3 px-2 py-4 font-normal text-gray-900" >
+                                            <div class=" bg-[rgba(193,233,230,0.7)] border border-[#4285f4] rounded-[50%] w-12 h-12 relative flex justify-center items-center"
+ ">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <g clip-path="url(#clip0_1_1137)">
+                                                        <path
+                                                            d="M23.0811 22.0102C23.0183 22.2692 22.8854 22.506 22.6969 22.6945C22.5085 22.883 22.2717 23.0159 22.0126 23.0786C15.3938 24.3038 8.60625 24.3038 1.98741 23.0786C1.72834 23.0159 1.49157 22.883 1.30309 22.6945C1.1146 22.506 0.981695 22.2692 0.918955 22.0102C-0.306318 15.3919 -0.306318 8.60492 0.918955 1.98665C0.981695 1.72758 1.1146 1.4908 1.30309 1.30231C1.49157 1.11382 1.72834 0.980918 1.98741 0.918178C8.60625 -0.307036 15.3938 -0.307036 22.0126 0.918178C22.2717 0.980918 22.5085 1.11382 22.6969 1.30231C22.8854 1.4908 23.0183 1.72758 23.0811 1.98665C24.3064 8.60492 24.3064 15.3919 23.0811 22.0102ZM19.4394 15.9665C18.3369 14.9886 17.0856 14.1928 15.7324 13.6092C16.4522 12.8984 16.9433 11.9889 17.1427 10.9971C17.342 10.0054 17.2406 8.97671 16.8515 8.04299C16.4623 7.10927 15.803 6.31309 14.9583 5.75656C14.1136 5.20002 13.1219 4.9085 12.1104 4.91937C11.0989 4.93025 10.1136 5.24303 9.28106 5.81761C8.4485 6.39218 7.80655 7.20236 7.43754 8.14423C7.06852 9.0861 6.98927 10.1167 7.20993 11.1039C7.4306 12.0912 7.94113 12.99 8.67605 13.6851C7.39518 14.2655 6.20848 15.0345 5.15542 15.9665C0.394293 20.0659 2.77485 22.1156 12.2971 22.1156C21.8194 22.1156 24.2001 20.0659 19.4394 15.9665ZM12.2977 12.5915C11.4736 12.5915 10.8057 12.192 10.8057 11.6988C10.8076 11.6216 10.8254 11.5456 10.8582 11.4756C10.825 11.355 10.8074 11.2307 10.8057 11.1057H11.1896C11.5259 10.9093 11.9085 10.8057 12.298 10.8057C12.6875 10.8057 13.07 10.9093 13.4063 11.1057H13.7902C13.7886 11.2307 13.7709 11.355 13.7377 11.4756C13.7705 11.5456 13.7883 11.6216 13.7902 11.6988C13.7902 12.1903 13.1206 12.5898 12.2971 12.5898L12.2977 12.5915Z"
+                                                            fill="#4285F4" />
+                                                    </g>
+                                                    <defs>
+                                                        <clipPath id="clip0_1_1137">
+                                                            <rect width="24" height="24" fill="white" />
+                                                        </clipPath>
+                                                    </defs>
+                                                </svg>
+                                                <span class="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-[#52ff00] "></span>
+                                            </div>
+                                            <div class="text-base">
+                                                <div class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-base font-bold relative"
+                                                    >
+                                                    Rofiqul Islam</div>
+                                                <div  class="text-[#4d4d4d] text-left font-['Arial-Regular',_sans-serif] text-xs font-normal relative"
+                                                    >
+                                                    Lorem ipsum dolor sit amet consectetur. Elementum massa accumsan nec at non
+                                                    ac................</div>
+                                            </div>
+                            
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between items-center  gap-8">
+                                        <div class="text-right">
+                                            <div class="text-[#2f2f2f] text-right font-['Arial-Bold',_sans-serif] text-xs font-bold relative"
+                                                            >
+                                                            14:47</div>
+                                            <div   class="text-[#2f2f2f] text-right font-['Arial-Bold',_sans-serif] text-xs font-bold relative"
+                                                >
+                                                20 - 07 -24</div>
+                                        </div>
+                                        <div>
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <g clip-path="url(#clip0_1_1140)">
+                                                    <path
+                                                        d="M12.0001 2C10.1435 2 8.36306 2.7375 7.05031 4.05025C5.73755 5.36301 5.00005 7.14348 5.00005 9V12.528C5.0002 12.6831 4.96425 12.8362 4.89505 12.975L3.17805 16.408C3.09418 16.5757 3.05457 16.7621 3.063 16.9494C3.07143 17.1368 3.1276 17.3188 3.2262 17.4783C3.32479 17.6379 3.46252 17.7695 3.62632 17.8608C3.79011 17.9521 3.97453 18 4.16205 18H19.8381C20.0256 18 20.21 17.9521 20.3738 17.8608C20.5376 17.7695 20.6753 17.6379 20.7739 17.4783C20.8725 17.3188 20.9287 17.1368 20.9371 16.9494C20.9455 16.7621 20.9059 16.5757 20.8221 16.408L19.1061 12.975C19.0365 12.8362 19.0002 12.6832 19.0001 12.528V9C19.0001 7.14348 18.2626 5.36301 16.9498 4.05025C15.637 2.7375 13.8566 2 12.0001 2ZM12.0001 21C11.3794 21.0003 10.7739 20.8081 10.2671 20.4499C9.76022 20.0917 9.37694 19.5852 9.17005 19H14.8301C14.6232 19.5852 14.2399 20.0917 13.733 20.4499C13.2262 20.8081 12.6207 21.0003 12.0001 21Z"
+                                                        fill="#2F2F2F" />
+                                                </g>
+                                                <defs>
+                                                    <clipPath id="clip0_1_1140">
+                                                        <rect width="24" height="24" fill="white" />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                            
+                            
+                            
+                            </div>
+
+                            
+                            
+
+                            
+                            
+                </main>
+                
+            </div>
+        </div>
+        
+        <script async defer src="https://buttons.github.io/buttons.js"></script>
+        <script src="https://demo.themesberg.com/windster/app.bundle.js"></script>
+
+
+
+    </div>
+
+
+</body>
+
+</html>

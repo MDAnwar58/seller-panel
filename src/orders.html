@@ -1,0 +1,847 @@
+<!-- component -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <title>Admin Panel</title>
+
+</head>
+
+<body>
+
+    <!-- component -->
+    <div>
+        <!-- Navbar section start  -->
+        <nav
+            class="fixed top-0 z-50 w-full bg-[#f0f2ff] border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 ">
+            <div class="px-3 py-3 lg:px-5 lg:pl-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-start">
+                        <button id="toggleSidebarMobile" aria-expanded="true" aria-controls="sidebar"
+                            class="lg:hidden mr-2 text-gray-600 hover:text-gray-900 cursor-pointer p-2 hover:bg-gray-100 focus:bg-gray-100 focus:ring-2 focus:ring-gray-100 rounded">
+                            <svg id="toggleSidebarMobileHamburger" class="w-6 h-6" fill="currentColor"
+                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                            <svg id="toggleSidebarMobileClose" class="w-6 h-6 hidden" fill="currentColor"
+                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </button>
+                        <a href="#" class="text-xl font-bold flex items-center lg:ml-2.5">
+                            <img src="../public/logo.png" alt="" class="w-[157.08px] h-auto" />
+                        </a>
+
+                    </div>
+
+                    <!-- toggle sidebar menu  -->
+
+                    <div class="flex items-center ">
+                        <button id="toggleSidebarMobileSearch" type="button"
+                            class="lg:hidden text-gray-500 hover:text-gray-900 hover:bg-gray-100 p-2 rounded-lg">
+
+                        </button>
+
+                        <!-- User Profile information  -->
+
+                        <div class="hidden lg:flex items-center pr-5">
+                            <div class="flex items-center">
+                                <button type="button"
+                                    class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+                                    aria-expanded="false" data-dropdown-toggle="dropdown-user">
+                                    <span class="sr-only">Open user menu</span>
+                                    <img class="w-[44px] h-[44px] rounded-full border-1 border-solid border-[#4285f4] border"
+                                        src="../public/user.png" alt="user photo" />
+                                </button>
+                                <div
+                                    class="ps-3 text-[#000000] text-left font-['Raleway-Bold',_sans-serif] text-base font-bold relative">
+                                    Hi,Naimul
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden lg:flex gap-4 justify-center">
+                            <img class="w-6 h-6" src="/public/Group 1171276951.png" alt="">
+                            <img class="w-6 h-6" src="/public/mingcute_notification-fill.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- navbar exit  -->
+
+        <div class="flex overflow-hidden bg-white pt-16">
+
+            <!-- Dashboard sidebar start  -->
+
+            <aside id="sidebar"
+                class="fixed hidden z-20  top-0 left-0 pt-[4.5rem] w-[22.5rem] flex lg:flex flex-shrink-0 flex-col  transition-width duration-75"
+                aria-label="Sidebar">
+                <div class="relative flex-1 flex flex-col min-h-0 border-r border-gray-200 bg-white pt-0">
+                    <div class="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto">
+                        <div class="flex-1 px-3 bg-white divide-y space-y-1">
+                            <ul class="space-y-2 pb-2">
+
+                                <!-- dashboard list menu  -->
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
+                                            <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Dashboard</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Products</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Orders</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Inventory</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Messages</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Reviews</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Analytics</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Subscriptions</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Advertising</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Settings</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Company</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6 text-gray-500 flex-shrink-0 group-hover:text-gray-900 transition duration-75"
+                                            fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd"
+                                                d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Support</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Dashboard side bar exit  -->
+            <div class="bg-gray-900 opacity-50 hidden fixed inset-0 z-10" id="sidebarBackdrop"></div>
+            <div id="main-content" class=" w-full  relative overflow-y-auto lg:ml-[22.5rem]">
+                <main>
+                    <div class="pt-6 px-4 mx-auto">
+
+
+                        <div class="bg-[rgba(255,255,255,0.70)] rounded-[20px] h-[91px] flex justify-between items-center mb-2 px-5 "
+                            style="
+                            box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                              1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                          ">
+
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class=" text-[#2F2F2F] font-bold  bg-[rgba(152,176,238,0.80)] rounded-[50%] w-[46px] h-[46px]  flex text-4xl items-center justify-center border  border-[rgba(66,133,244,0.60)] ">
+                                    <img src="/public/order-completed 2.png" alt="">
+                                </div>
+                                <h2
+                                    class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-2xl font-bold">
+                                    Order</h2>
+
+
+                            </div>
+                            <div class="flex items-center gap-4">
+
+                                <!-- Search Bar -->
+                                <form action="#" method="GET">
+
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-2 flex items-center pointer-events-none">
+                                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M12.2127 9.62199C13.044 8.55022 13.4358 7.20201 13.3084 5.85163C13.1809 4.50125 12.5438 3.25014 11.5267 2.35282C10.5095 1.45551 9.18872 0.979401 7.83298 1.02135C6.47725 1.06331 5.18842 1.62017 4.22869 2.57865C3.26813 3.53781 2.70945 4.82713 2.66649 6.1839C2.62354 7.54066 3.09955 8.86275 3.99751 9.88074C4.89548 10.8987 6.14783 11.536 7.49934 11.6627C8.85086 11.7894 10.1998 11.396 11.2714 10.5627L11.3 10.5927L14.128 13.4213C14.19 13.4833 14.2635 13.5324 14.3444 13.5659C14.4254 13.5994 14.5121 13.6167 14.5997 13.6167C14.6873 13.6167 14.774 13.5994 14.855 13.5659C14.9359 13.5324 15.0094 13.4833 15.0714 13.4213C15.1333 13.3594 15.1824 13.2858 15.216 13.2049C15.2495 13.124 15.2667 13.0373 15.2667 12.9497C15.2667 12.8621 15.2495 12.7753 15.216 12.6944C15.1824 12.6135 15.1333 12.5399 15.0714 12.478L12.2427 9.64999C12.233 9.64038 12.2229 9.63104 12.2127 9.62199ZM10.8287 3.52199C11.2051 3.89231 11.5044 4.33349 11.7095 4.82008C11.9145 5.30667 12.0212 5.82904 12.0234 6.35707C12.0255 6.88509 11.9231 7.40832 11.722 7.89656C11.5209 8.38481 11.2252 8.82841 10.8518 9.20178C10.4784 9.57516 10.0348 9.87091 9.5466 10.072C9.05836 10.2731 8.53513 10.3755 8.00711 10.3733C7.47908 10.3712 6.95671 10.2645 6.47012 10.0595C5.98353 9.85441 5.54235 9.55506 5.17203 9.17865C4.43197 8.42645 4.01913 7.41228 4.02343 6.35707C4.02772 5.30185 4.44881 4.29108 5.19497 3.54493C5.94112 2.79877 6.95189 2.37769 8.00711 2.37339C9.06232 2.36909 10.0765 2.78193 10.8287 3.52199Z"
+                                                    fill="#2F2F2F" />
+                                            </svg>
+                                        </div>
+                                        <input type="text" name="email" id="mobile-search"
+                                            class="bg-[#ffffff] rounded-2xl w-[153px] h-10 pl-7 text-[#2f2f2f] text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium"
+                                            style="
+                                    box-shadow: -2px -2px 10px 0px rgba(0, 0, 0, 0.25),
+                                      2px 2px 10px 0px rgba(0, 0, 0, 0.25);" placeholder="Search">
+                                    </div>
+                                </form>
+
+
+                                <div class="bg-[#98b0ee] rounded-2xl w-[47px] h-10 flex items-center justify-center "
+                                    style="
+                                    box-shadow: -2px -2px 10px 0px rgba(0, 0, 0, 0.25),
+                                      2px 2px 10px 0px rgba(0, 0, 0, 0.25);
+                                  ">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.85697 12.506C6.36997 10.646 4.59597 8.6 3.62697 7.45C3.32697 7.094 3.22897 6.833 3.16997 6.374C2.96797 4.802 2.86697 4.016 3.32797 3.508C3.78897 3 4.60397 3 6.23397 3H17.766C19.396 3 20.211 3 20.672 3.507C21.133 4.015 21.032 4.801 20.83 6.373C20.77 6.832 20.672 7.093 20.373 7.449C19.403 8.601 17.626 10.651 15.133 12.514C15.0177 12.6037 14.9224 12.7165 14.8532 12.8451C14.784 12.9737 14.7423 13.1154 14.731 13.261C14.484 15.992 14.256 17.488 14.114 18.244C13.885 19.466 12.154 20.201 11.226 20.856C10.674 21.246 10.004 20.782 9.93297 20.178C9.66744 17.8765 9.44274 15.5705 9.25897 13.261C9.24869 13.114 9.20759 12.9708 9.13833 12.8407C9.06907 12.7106 8.9732 12.5966 8.85697 12.506Z"
+                                            stroke="white" stroke-width="1.5" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-5 mb-5">
+                            <div class="rounded-md lg:col-span-5">
+                              
+
+                                <div class="bg-[#ffffff] rounded-[20px]   mt-1 p-5" style="
+                                    box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                      1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                                  ">
+                                    <div>
+                                        <h1
+                                              class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-xl font-bold pb-1 "
+                                                >
+                                                INVOICE</h1>
+                                                <h6 class="text-[#4285f4] text-left font-['Arial-Regular',_sans-serif] text-xs font-normal ">
+                                                    #002423
+                                                </h6>
+
+                                                
+                                    </div>
+
+                                    <div class="mt-4 mb-2 flex justify-between">
+                                        <div>
+                                            <h2 class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-xs font-bold ">
+                                                Lorem Ipsum
+                                            </h2>
+                                            <h4 class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal  w-[114px]">
+                                                lorem ipsum dolor sit amit
+                                            </h4>
+                                        </div>
+                                        <div>
+                                            <h2 class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-xs font-bold ">
+                                                Lorem Ipsum
+                                            </h2>
+                                            <h4 class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal  w-[114px]">
+                                                lorem ipsum dolor sit amit
+                                            </h4>
+                                        </div>
+                                    </div>
+                                    <div class="mt-5 w-full border border-b-gray-200">
+                                        
+                                    </div>
+                                    <!-- Table part start  -->
+
+                                    <div class="bg-[rgba(152,176,238,0.05)] rounded-[14px] mt-4 border-solid border-[#b2b2b2] border-[0.5px]">
+                                        <div class="flex-auto block">
+                                            <div class="overflow-x-auto rounded-md">
+                                                <table class="min-w-full leading-normal ">
+                                                    <thead>
+                                                        <tr
+                                                            class=" rounded-[10px] h-8 text-[#2F2F2F] ">
+
+                                                            <th class="py-2 pl-3 pr-8 text-[#000000] text-left font-['Raleway-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                 >
+                                                                Deliverable
+                                    
+                                                            </th>
+                                                            <th class="py-2 px-3 text-[#000000] text-left font-['Raleway-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                 >
+                                                                Rate
+                                    
+                                                            </th>
+                                                            <th class="py-2 px-3 text-[#000000] text-left font-['Raleway-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                 >
+                                                                Qty
+                                    
+                                                            </th>
+                                                            <th class="py-2 px-3 text-[#000000] text-right font-['Raleway-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                 >
+                                                                Amount
+                                    
+                                                            </th>
+
+                                    
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr
+                                                            class=" group rounded-[10px] h-8 border border-b-gray-100   text-[#2F2F2F]  ">
+                                    
+                                                         
+                                                            <td class="pl-3 pr-8 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                Lorem Ipsum</p>
+                                                            </td>
+                                                            <td class="px-1 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                    >
+                                                                    BDT 000000</p>
+                                                                                                                                </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                5</p>
+                                                            </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                    class="text-[#515151] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                        >
+                                                                        BDT 000000</p>
+                                                            </td>
+                                    
+                                    
+                                                                                               
+                                                        </tr>
+                                                        <tr
+                                                            class=" group rounded-[10px] h-8 border border-b-gray-100   text-[#2F2F2F]  ">
+                                    
+                                                         
+                                                            <td class="pl-3 pr-8 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                Lorem Ipsum</p>
+                                                            </td>
+                                                            <td class="px-1 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                    >
+                                                                    BDT 000000</p>
+                                                                                                                                </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                5</p>
+                                                            </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                    class="text-[#515151] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                        >
+                                                                        BDT 000000</p>
+                                                            </td>
+                                    
+                                    
+                                                                                               
+                                                        </tr>
+                                                        <tr
+                                                            class=" group rounded-[10px] h-8 border border-b-gray-100   text-[#2F2F2F]  ">
+                                    
+                                                         
+                                                            <td class="pl-3 pr-8 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                Lorem Ipsum</p>
+                                                            </td>
+                                                            <td class="px-1 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                    >
+                                                                    BDT 000000</p>
+                                                                                                                                </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                5</p>
+                                                            </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                    class="text-[#515151] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                        >
+                                                                        BDT 000000</p>
+                                                            </td>
+                                    
+                                    
+                                                                                               
+                                                        </tr>
+                                                        <tr
+                                                            class=" group rounded-[10px] h-8 border border-b-gray-100   text-[#2F2F2F]  ">
+                                    
+                                                         
+                                                            <td class="pl-3 pr-8 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                Lorem Ipsum</p>
+                                                            </td>
+                                                            <td class="px-1 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                    >
+                                                                    BDT 000000</p>
+                                                                                                                                </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                5</p>
+                                                            </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                    class="text-[#515151] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                        >
+                                                                        BDT 000000</p>
+                                                            </td>
+                                    
+                                    
+                                                                                               
+                                                        </tr>
+                                                        <tr
+                                                            class=" group rounded-[10px] h-8 border border-b-gray-100   text-[#2F2F2F]  ">
+                                    
+                                                         
+                                                            <td class="pl-3 pr-8 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                Lorem Ipsum</p>
+                                                            </td>
+                                                            <td class="px-1 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                    >
+                                                                    BDT 000000</p>
+                                                                                                                                </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                5</p>
+                                                            </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                    class="text-[#515151] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                        >
+                                                                        BDT 000000</p>
+                                                            </td>
+                                    
+                                    
+                                                                                               
+                                                        </tr>
+                                                        <tr
+                                                            class=" group rounded-[10px] h-8 border border-b-gray-100   text-[#2F2F2F]  ">
+                                    
+                                                         
+                                                            <td class="pl-3 pr-8 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                Lorem Ipsum</p>
+                                                            </td>
+                                                            <td class="px-1 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                    >
+                                                                    BDT 000000</p>
+                                                                                                                                </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                5</p>
+                                                            </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                    class="text-[#515151] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                        >
+                                                                        BDT 000000</p>
+                                                            </td>
+                                    
+                                    
+                                                                                               
+                                                        </tr>
+                                                        <tr
+                                                            class=" group rounded-[10px]  text-[#2F2F2F]  ">
+                                    
+                                                         
+                                                            <td class="pl-3 pr-8 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                Lorem Ipsum</p>
+                                                            </td>
+                                                            <td class="px-1 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                    >
+                                                                    BDT 000000</p>
+                                                                                                                                </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                     class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                >
+                                                                5</p>
+                                                            </td>
+                                                            <td class="px-3 py-1 ">
+                                                                <p
+                                                                    class="text-[#515151] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative"
+                                                                        >
+                                                                        BDT 000000</p>
+                                                            </td>
+                                    
+                                    
+                                                                                               
+                                                        </tr>
+                                                      
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+
+                                    </div>
+                                    <div class=" mt-5">
+                                        <div class="flex justify-end gap-8 pb-2">
+                                            <h6 class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-[8px] font-medium relative">
+                                                Sub Total
+                                            </h6>
+                                            <h6 class="text-[#2f2f2f] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative">
+                                                BDT 00000
+                                            </h6>
+                                        </div>
+                                        <div class="flex justify-end gap-8 pb-2">
+                                            <h6 class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-[8px] font-medium relative"
+                                                    >
+                                                    Tax
+                                            </h6>
+                                            <h6 class="text-[#2f2f2f] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative">
+                                                BDT 000000
+                                            </h6>
+                                        </div>
+                                        <div class="flex justify-end gap-8 pb-2">
+                                            <h6 class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-[8px] font-medium relative"
+                                                    >
+                                                    Discount
+                                            </h6>
+                                            <h6 class="text-[#2f2f2f] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative">
+                                                BDT 000
+                                            </h6>
+                                        </div>
+                                        <div class="flex justify-end gap-8 pb-2">
+                                            <h6 class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-[8px] font-medium relative"
+                                                    >
+                                                    Shipping Fee
+                                            </h6>
+                                            <h6 class="text-[#2f2f2f] text-right font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative">
+                                                BDT 0000
+                                            </h6>
+                                        </div>
+                                    </div>
+                                    <div class="mt-5">
+                                        <h4 class="text-[#515151] pb-1 text-left font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative">
+                                            Note
+                                        </h4>
+                                        <p class="text-[#2f2f2f] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal relative">
+                                            Pay Within 15 days, Thank You for your business
+                                        </p>
+                                    </div>
+
+
+                                    
+
+                                </div>
+                                
+                            </div>
+
+                            <div class="bg-[#ffffff] rounded-[20px] h-[378px] p-3 lg:col-span-7" style="
+                                box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                                  1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                              ">
+                            <h4 class="text-[#2f2f2f] pb-2 text-left font-['Raleway-Bold',_sans-serif] text-base font-bold relative">
+                                Trust Score
+                            </h4>
+                            <p class="text-[#515151] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative">
+                                Needs Improvement - See Below to Improvement
+                            </p>
+                            </div>
+                            <!-- Invoice Details: section start -->
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                                <div class="rounded-md lg:col-span-5">
+                                    <div class="bg-[#4285f4] rounded-[20px] w-[383px] h-[87px] p-4" style="
+                                                                                                          box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.25),
+                                                                                                            1px 1px 5px 0px rgba(47, 47, 47, 0.25);
+                                                                                                        ">
+                                        <div class="flex justify-between">
+                                            <div>
+                                                <h6 class="text-[#ffffff] pb-3 text-left font-['Raleway-Bold',_sans-serif] text-[10px] font-bold ">
+                                                    Invoice Details:
+                                                </h6>
+                                                <p class="text-[#ffffff] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal ">
+                                                    Date Issued: 01 / 12 / 2024
+                                                </p>
+                                                <p class="text-[#ffffff] text-left font-['Arial-Regular',_sans-serif] text-[8px] font-normal pt-1">
+                                                    Due date: 01 / 01 / 2025
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <p class="text-[#ffffff] text-right font-['Raleway-Bold',_sans-serif] text-[10px] font-bold ">
+                                                    Total Ammount
+                                                </p>
+                                                <h2 class="text-[#ffffff] text-right font-['Arial-Bold',_sans-serif] text-xl font-bold pt-3">
+                                                    BDT 25,500.00
+                                                </h2>
+                                    
+                                            </div>
+                                        </div>
+                                    
+                                    </div>
+                                    <div class="flex justify-between gap-4 lg:gap-9 mt-5 mb-5">
+                                      <div class="">
+                                        <button class="bg-[#f0f0f0] rounded-[14px] w-[141px] h-[42px] text-[#515151] font-['Raleway-Bold',_sans-serif] text-sm font-bold">Save</button>
+
+                                      </div>
+                                      <div class="flex justify-end">
+                                        <button class="rounded-[14px] w-[201px] h-[42px] text-[#ffffff] font-['Raleway-Bold',_sans-serif] text-sm font-bold"
+                                            style="
+                                             background: linear-gradient(
+                                              180deg,
+                                               rgba(66, 133, 244, 1) 0%,
+                                                rgba(85, 118, 179, 1) 100%
+                                                );
+                                             ">Save &amp; Send</button>
+
+                                      </div>
+                                    
+                               
+                                    </div>
+                                     
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                </main>
+            </div>
+        </div>
+       
+        <script async defer src="https://buttons.github.io/buttons.js"></script>
+        <script src="https://demo.themesberg.com/windster/app.bundle.js"></script>
+
+
+
+    </div>
+
+
+</body>
+
+</html>

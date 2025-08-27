@@ -1,0 +1,641 @@
+<!-- component -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <title>Admin Panel</title>
+
+</head>
+
+<body>
+
+    <!-- component -->
+    <div>
+        <!-- Navbar section start  -->
+        <nav
+            class="fixed top-0 z-50 w-full bg-[#f0f2ff] border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 ">
+            <div class="px-3 py-3 lg:px-5 lg:pl-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-start">
+                        <button id="toggleSidebarMobile" aria-expanded="true" aria-controls="sidebar"
+                            class="lg:hidden mr-2 text-gray-600 hover:text-gray-900 cursor-pointer p-2 hover:bg-gray-100 focus:bg-gray-100 focus:ring-2 focus:ring-gray-100 rounded">
+                            <svg id="toggleSidebarMobileHamburger" class="w-6 h-6" fill="currentColor"
+                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                            <svg id="toggleSidebarMobileClose" class="w-6 h-6 hidden" fill="currentColor"
+                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd"
+                                    d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                    clip-rule="evenodd"></path>
+                            </svg>
+                        </button>
+                        <a href="#" class="text-xl font-bold flex items-center lg:ml-2.5">
+                            <img src="../public/logo.png" alt="" class="w-[157.08px] h-auto" />
+                        </a>
+
+                    </div>
+
+                    <!-- toggle sidebar menu  -->
+
+                    <div class="flex items-center ">
+                        <button id="toggleSidebarMobileSearch" type="button"
+                            class="lg:hidden text-gray-500 hover:text-gray-900 hover:bg-gray-100 p-2 rounded-lg">
+
+                        </button>
+
+                        <!-- User Profile information  -->
+
+                        <div class="hidden lg:flex items-center pr-5">
+                            <div class="flex items-center">
+                                <button type="button"
+                                    class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+                                    aria-expanded="false" data-dropdown-toggle="dropdown-user">
+                                    <span class="sr-only">Open user menu</span>
+                                    <img class="w-[44px] h-[44px] rounded-full border-1 border-solid border-[#4285f4] border"
+                                        src="../public/user.png" alt="user photo" />
+                                </button>
+                                <div
+                                    class="ps-3 text-[#000000] text-left font-['Raleway-Bold',_sans-serif] text-base font-bold relative">
+                                    Hi,Naimul
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden lg:flex gap-4 justify-center">
+                            <img class="w-6 h-6" src="/public/Group 1171276951.png" alt="">
+                            <img class="w-6 h-6" src="/public/mingcute_notification-fill.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- navbar exit  -->
+
+        <div class="flex overflow-hidden bg-white pt-16">
+
+            <!-- Dashboard sidebar start  -->
+
+            <aside id="sidebar"
+                class="fixed hidden z-20  top-0 left-0 pt-[4.5rem] w-[22.5rem] flex lg:flex flex-shrink-0 flex-col  transition-width duration-75"
+                aria-label="Sidebar">
+                <div class="relative flex-1 flex flex-col min-h-0 border-r border-gray-200 bg-white pt-0">
+                    <div class="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto">
+                        <div class="flex-1 px-3 bg-white divide-y space-y-1">
+                            <ul class="space-y-2 pb-2">
+
+                                <!-- dashboard list menu  -->
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
+                                            <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Dashboard</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Products</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Orders</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Inventory</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Messages</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Reviews</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Analytics</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Subscriptions</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Advertising</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Settings</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6  transition duration-75" fill="currentColor"
+                                            viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M8.707 7.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l2-2a1 1 0 00-1.414-1.414L11 7.586V3a1 1 0 10-2 0v4.586l-.293-.293z">
+                                            </path>
+                                            <path
+                                                d="M3 5a2 2 0 012-2h1a1 1 0 010 2H5v7h2l1 2h4l1-2h2V5h-1a1 1 0 110-2h1a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z">
+                                            </path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Company</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" target="_blank"
+                                        class="  bg-gray-100 hover:bg-gradient-to-r from-[#4285F4] to-[#5576B3] hover:text-white flex items-center p-2 group p-2 ps-5  rounded-2xl w-[299px] h-[42px] hover:bg-gradient-sider-item hover:shadow-sider-item text-gray-700 text-left font-['Raleway-Bold',_sans-serif] text-sm font-bold transition-all duration-75 ease-linear">
+                                        <svg class="w-6 h-6 text-gray-500 flex-shrink-0 group-hover:text-gray-900 transition duration-75"
+                                            fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd"
+                                                d="M10 2a4 4 0 00-4 4v1H5a1 1 0 00-.994.89l-1 9A1 1 0 004 18h12a1 1 0 00.994-1.11l-1-9A1 1 0 0015 7h-1V6a4 4 0 00-4-4zm2 5V6a2 2 0 10-4 0v1h4zm-6 3a1 1 0 112 0 1 1 0 01-2 0zm7-1a1 1 0 100 2 1 1 0 000-2z"
+                                                clip-rule="evenodd"></path>
+                                        </svg>
+                                        <span class="ml-3 flex-1 whitespace-nowrap">Support</span>
+                                        <span class=""><svg class="w-5 h-  transition duration-75" fill="currentColor"
+                                                viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M7.293 4.707 14.586 12l-7.293 7.293 1.414 1.414L17.414 12 8.707 3.293 7.293 4.707z" />
+                                            </svg></span>
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Dashboard side bar exit  -->
+            <div class="bg-gray-900 opacity-50 hidden fixed inset-0 z-10" id="sidebarBackdrop"></div>
+            <div id="main-content" class=" w-full  relative overflow-y-auto lg:ml-[22.5rem]">
+                <main>
+                    <div class="pt-6 px-4 mx-auto">
+
+
+                        <div class="bg-[rgba(255,255,255,0.70)] rounded-[20px] h-[91px] flex justify-between items-center mb-2 px-5 "
+                            style="
+                            box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                              1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                          ">
+
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class=" text-[#2F2F2F] font-bold  bg-[rgba(152,176,238,0.80)] rounded-[50%] w-[46px] h-[46px]  flex text-4xl items-center justify-center border  border-[rgba(66,133,244,0.60)] ">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M9.09958 2.39759C9.24874 2.78401 9.05641 3.21819 8.66999 3.36736C8.52855 3.42196 8.38879 3.47993 8.2508 3.54119C7.87221 3.70926 7.42906 3.53861 7.261 3.16002C7.09293 2.78144 7.26358 2.33829 7.64217 2.17022C7.80267 2.09897 7.96526 2.03152 8.12981 1.968C8.51623 1.81883 8.95041 2.01117 9.09958 2.39759ZM5.6477 4.24031C5.93337 4.54026 5.92178 5.015 5.62183 5.30066C5.51216 5.40511 5.40505 5.51221 5.30061 5.62188C5.01495 5.92183 4.54021 5.93342 4.24026 5.64775C3.94031 5.36209 3.92873 4.88736 4.21439 4.58741C4.33566 4.46008 4.46002 4.33571 4.58736 4.21444C4.88731 3.92878 5.36204 3.94036 5.6477 4.24031ZM3.15997 7.26105C3.53856 7.42912 3.70921 7.87226 3.54114 8.25085C3.47988 8.38884 3.42191 8.5286 3.36731 8.67004C3.21814 9.05646 2.78396 9.24879 2.39754 9.09963C2.01112 8.95046 1.81878 8.51628 1.96795 8.12986C2.03147 7.96531 2.09892 7.80272 2.17017 7.64222C2.33824 7.26363 2.78139 7.09298 3.15997 7.26105ZM2.02109 11.0041C2.43518 11.0142 2.76276 11.358 2.75275 11.772C2.75092 11.8478 2.75 11.9238 2.75 12.0001C2.75 12.0764 2.75092 12.1524 2.75275 12.2282C2.76276 12.6422 2.43518 12.986 2.02109 12.9961C1.60699 13.0061 1.26319 12.6785 1.25319 12.2644C1.25107 12.1765 1.25 12.0884 1.25 12.0001C1.25 11.9118 1.25107 11.8237 1.25319 11.7358C1.26319 11.3217 1.60699 10.9941 2.02109 11.0041ZM21.6025 14.9005C21.9889 15.0497 22.1812 15.4839 22.032 15.8703C21.9685 16.0348 21.9011 16.1974 21.8298 16.3579C21.6618 16.7365 21.2186 16.9072 20.84 16.7391C20.4614 16.571 20.2908 16.1279 20.4589 15.7493C20.5201 15.6113 20.5781 15.4715 20.6327 15.3301C20.7819 14.9437 21.216 14.7514 21.6025 14.9005ZM2.39754 14.9005C2.78396 14.7514 3.21814 14.9437 3.36731 15.3301C3.42191 15.4715 3.47988 15.6113 3.54114 15.7493C3.70921 16.1279 3.53856 16.571 3.15997 16.7391C2.78139 16.9072 2.33824 16.7365 2.17017 16.3579C2.09892 16.1974 2.03147 16.0348 1.96795 15.8703C1.81878 15.4839 2.01112 15.0497 2.39754 14.9005ZM19.7597 18.3524C20.0597 18.6381 20.0713 19.1128 19.7856 19.4127C19.6643 19.5401 19.54 19.6644 19.4126 19.7857C19.1127 20.0714 18.638 20.0598 18.3523 19.7598C18.0666 19.4599 18.0782 18.9852 18.3782 18.6995C18.4878 18.595 18.5949 18.4879 18.6994 18.3783C18.9851 18.0783 19.4598 18.0667 19.7597 18.3524ZM4.24026 18.3524C4.54021 18.0667 5.01495 18.0783 5.30061 18.3783C5.40506 18.4879 5.51216 18.595 5.62183 18.6995C5.92178 18.9852 5.93337 19.4599 5.6477 19.7598C5.36204 20.0598 4.88731 20.0714 4.58736 19.7857C4.46003 19.6644 4.33566 19.5401 4.21439 19.4127C3.92873 19.1128 3.94031 18.6381 4.24026 18.3524ZM7.261 20.8401C7.42907 20.4615 7.87221 20.2909 8.2508 20.459C8.38879 20.5202 8.52855 20.5782 8.66999 20.6328C9.05641 20.782 9.24874 21.2161 9.09958 21.6026C8.95041 21.989 8.51623 22.1813 8.12981 22.0321C7.96526 21.9686 7.80267 21.9012 7.64217 21.8299C7.26358 21.6619 7.09293 21.2187 7.261 20.8401ZM16.739 20.8401C16.9071 21.2187 16.7364 21.6619 16.3578 21.8299C16.1973 21.9012 16.0347 21.9686 15.8702 22.0321C15.4838 22.1813 15.0496 21.989 14.9004 21.6026C14.7513 21.2161 14.9436 20.782 15.33 20.6328C15.4714 20.5782 15.6112 20.5202 15.7492 20.459C16.1278 20.2909 16.5709 20.4615 16.739 20.8401ZM11.004 21.979C11.0141 21.5649 11.3579 21.2373 11.7719 21.2473C11.8477 21.2492 11.9237 21.2501 12 21.2501C12.0763 21.2501 12.1523 21.2492 12.2281 21.2473C12.6421 21.2373 12.9859 21.5649 12.996 21.979C13.006 22.3931 12.6784 22.7369 12.2643 22.7469C12.1764 22.749 12.0883 22.7501 12 22.7501C11.9117 22.7501 11.8236 22.749 11.7357 22.7469C11.3216 22.7369 10.994 22.3931 11.004 21.979Z"
+                                            fill="#2F2F2F" />
+                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                            d="M11.25 2C11.25 1.58579 11.5858 1.25 12 1.25C17.9371 1.25 22.75 6.06294 22.75 12C22.75 12.4142 22.4142 12.75 22 12.75C21.5858 12.75 21.25 12.4142 21.25 12C21.25 6.89137 17.1086 2.75 12 2.75C11.5858 2.75 11.25 2.41421 11.25 2ZM12 8.25C12.4142 8.25 12.75 8.58579 12.75 9V12.25H16C16.4142 12.25 16.75 12.5858 16.75 13C16.75 13.4142 16.4142 13.75 16 13.75H12C11.5858 13.75 11.25 13.4142 11.25 13V9C11.25 8.58579 11.5858 8.25 12 8.25Z"
+                                            fill="#2F2F2F" />
+                                    </svg>
+                                </div>
+                                <h2
+                                    class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-2xl font-bold">
+                                    Order Detail</h2>
+
+
+                            </div>
+                            
+                        </div>
+
+                    <div class="bg-[#ffffff] rounded-[20px] mt-5 mb-5" style="
+                        box-shadow: -1px -1px 5px 0px rgba(101, 101, 101, 0.2),
+                          1px 1px 5px 0px rgba(0, 0, 0, 0.2);
+                      ">
+                      <div class="p-4">
+                        <h1 class="text-[#2f2f2f] text-left font-['Arial-Regular',_sans-serif] text-2xl font-normal ">
+                            #ABCD1234</h1>
+                            <p class="text-[#515151] pt-1 text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium ">
+                                Order Detail
+                            </p>
+                      </div>
+                    <div class="border-solid border-[#b2b2b2] border-t-[0.5px] border-r-[0] border-b-[0] border-l-[0] h-0 "
+                        style="margin-top: -0.5px"></div>
+
+                        <div class="p-4">
+                            
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 ">
+                              <div>
+                                <div class="text-[#2f2f2f] pb-3 text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium ">
+                                    Items
+                                </div>
+                                <div class="bg-[#f0f0f0] rounded-[10px]  p-2 ">
+                                    <div class="flex justify-between items-center">
+                                        <div class="flex gap-2 items-center">
+                                            <div class="flex items-center">
+                                                <img src="/public/Rectangle 41429.png" alt="">
+                                            </div>
+                                            <div>
+                                            <h4 class="text-[#2f2f2f] text-left font-['Raleway-Medium',_sans-serif] text-xs font-medium relative">
+                                                Lorem Ipsum
+                                            </h4>
+                                            <h6 class="text-[#515151] pt-1 text-left font-['Raleway-Medium',_sans-serif] text-[8px] font-medium relative">
+                                                Category
+                                            </h6>
+                                            </div>
+                                        </div>
+                                        <div><p class="text-[#2f2f2f] text-left font-['Arial-Regular',_sans-serif] text-xs font-normal relative">
+                                            1 Psc
+                                        </p></div>
+                                        <div><p class="text-[#2f2f2f] text-left pr-2 font-['Arial-Regular',_sans-serif] text-xs font-normal relative">
+                                            BDT 00.0
+                                        </p></div>
+
+                                    </div>
+                                </div>
+                                <div class="bg-[#f0f0f0] rounded-[10px]  mt-4 ">
+                                      <div class="flex justify-between p-3">
+                                       <div>
+                                        <p class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative">
+                                            Coustomer name
+                                        </p>
+                                        <p class="text-[#515151] text-left pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative">
+                                            Email
+                                        </p>
+                                        <p class="text-[#515151] text-left pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative">
+                                            Phone Number
+                                        </p>
+                                       </div>
+                                       <div>
+                                        <p class="text-[#515151] text-right font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                            Naimul Islam
+                                        </p>
+                                        <p class="text-[#4285f4] text-right pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                            naimul46823@gmail.com
+                                        </p>
+                                        <p class="text-[#515151] text-right pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                            +880 - 1953683518
+                                        </p>
+                                       </div>
+                                      </div>
+                                </div>
+                                <div class="bg-[#f0f0f0] rounded-[10px]  mt-4 ">
+                                    <h2 class="text-[#2f2f2f] pt-3 pl-3 text-left font-['Raleway-SemiBold',_sans-serif] text-xs font-semibold ">
+                                        Payment
+                                    </h2>
+                                      <div class="flex justify-between p-3">
+                                       <div>
+                                        <p class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                            Subtotal
+                                        </p>
+                                        <p class="text-[#515151] text-left pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                            Shipping Fee
+                                        </p>
+                                        <p class="text-[#515151] text-left pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                            Total
+                                        </p>
+                                       </div>
+                                       <div>
+                                       <div class="flex gap-5 justify-end">
+                                        <p class="text-[#2f2f2f] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative">
+                                            BDT
+                                        </p>
+                                        <p class="text-[#2f2f2f] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative">
+                                            10000
+                                        </p>
+                                       </div>
+                                       <div class="flex gap-5 justify-end pt-3">
+                                        <p class="text-[#2f2f2f] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative">
+                                            BDT
+                                        </p>
+                                        <p class="text-[#2f2f2f]  font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative">
+                                            1000
+                                        </p>
+                                       </div>
+                                       <div class="flex gap-5 justify-end pt-3">
+                                        <p class="text-[#2f2f2f] text-left font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative">
+                                            BDT
+                                        </p>
+                                        <p class="text-[#2f2f2f]  font-['Arial-Regular',_sans-serif] text-[10px] font-normal relative">
+                                            11000
+                                        </p>
+                                       </div>
+                                       </div>
+                                      </div>
+                                </div>
+
+                              </div>
+                              <div>
+                                <!-- <div class="flex gap-4 justify-end">
+                                    <button class="bg-[#f0f0f0] rounded-[10px] w-24 h-7 flex justify-center items-center text-[#515151] font-['Raleway-SemiBold',_sans-serif] text-xs font-semibold ">Report</button>                                   
+                                    <button class="rounded-[10px] w-24 h-7 flex justify-center items-center text-[#ffffff] font-['Raleway-SemiBold',_sans-serif] text-xs font-semibold " style="
+                                        background: linear-gradient(
+                                          180deg,
+                                          rgba(66, 133, 244, 1) 0%,
+                                          rgba(85, 118, 179, 1) 100%
+                                        );
+                                      ">Review</button>
+                                </div> -->
+                            <!-- Review section start -->
+                                <!-- <div>
+                                <h3 class="text-[#4285f4] pb-3 text-left font-['Raleway-SemiBold',_sans-serif] text-xs font-semibold relative">
+                                    Review
+                                </h3>                           
+                                <form>
+                                    <div class="w-full mb-4 bg-[#f0f0f0] border border-gray-300 rounded-[10px]">
+                                        <textarea id="message" rows="3"
+                                            class="p-3 w-full text-[#515151] bg-[#f0f0f0] text-sm rounded-[10px] font-normal focus:outline-none dark:placeholder-[#515151]"
+                                            placeholder="Add your comment ..................."></textarea>
+                                        <div class="flex items-center justify-between px-2 pb-2">
+                                           
+                                            <div class="flex ps-0 space-x-1 rtl:space-x-reverse sm:ps-2 gap-2">
+                                            <button class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-[10px] font-bold relative">
+                                                B
+                                            </button>
+                                            <button class="text-[#2f2f2f] text-left font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative"
+                                                style="text-decoration: underline">
+                                                U
+                                            </button>
+                                            <button class="text-[#2f2f2f] text-left font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative"
+                                                style="text-decoration: underline">
+                                                A
+                                            </button>
+                                            </div>
+                                            
+                                        <button type="submit" class="rounded-md w-[71px] h-[22px] flex items-center justify-center text-[#ffffff] font-['Raleway-SemiBold',_sans-serif] text-[10px] font-semibold" style="
+                                            background: linear-gradient(
+                                              180deg,
+                                              rgba(66, 133, 244, 1) 0%,
+                                              rgba(85, 118, 179, 1) 100%
+                                            );
+                                          ">Submit</button>
+                                       
+
+                                        </div>
+                                    </div>
+                                </form>                       
+                               </div> -->
+                            <!-- Report section start  -->
+                               <div>
+                                <h3 class="text-[#fe1a1a] pb-3 text-left font-['Raleway-SemiBold',_sans-serif] text-xs font-semibold relative">
+                                    Report
+                                </h3>
+                                
+                                <form>
+                                    <div class="w-full mb-4 bg-[#f0f0f0] border border-gray-300 rounded-[10px]">
+                                        <textarea id="message" rows="3"
+                                            class="p-3 w-full text-[#515151] bg-[#f0f0f0] text-sm rounded-[10px] font-normal focus:outline-none dark:placeholder-[#515151]"
+                                            placeholder="Add your comment ..................."></textarea>
+                                        <div class="flex items-center justify-between px-2 pb-2">
+                            
+                                            <div class="flex ps-0 space-x-1 rtl:space-x-reverse sm:ps-2 gap-2">
+                                                <button
+                                                    class="text-[#2f2f2f] text-left font-['Raleway-Bold',_sans-serif] text-[10px] font-bold relative">
+                                                    B
+                                                </button>
+                                                <button
+                                                    class="text-[#2f2f2f] text-left font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative"
+                                                    style="text-decoration: underline">
+                                                    U
+                                                </button>
+                                                <button
+                                                    class="text-[#2f2f2f] text-left font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative"
+                                                    style="text-decoration: underline">
+                                                    A
+                                                </button>
+                                            </div>
+                                           
+                            
+                                            <button type="submit"
+                                                class="rounded-md bg-[#fe1a1a] w-[71px] h-[22px] flex items-center justify-center text-[#ffffff] font-['Raleway-SemiBold',_sans-serif] text-[10px] font-semibold"
+                                               
+                                                                      ">Submit</button>
+                            
+                            
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                                <div class="bg-[#f0f0f0] rounded-[10px]  mt-4 ">
+                                    <div class="flex justify-between p-3">
+                                        <div>
+                                            <p class="text-[#515151] text-left font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative">
+                                            Created at
+                                            </p>
+                                            <p
+                                                class="text-[#515151] text-left pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative">
+                                                Delivery status
+                                            </p>
+                                            <p
+                                                class="text-[#515151] text-left pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative">
+                                                Payment method
+                                            </p>
+                                            <p
+                                                class="text-[#515151] text-left pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium relative">
+                                                Status
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p class="text-[#515151] text-right font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                                March26,2024
+                                            </p>
+                                            
+                                            <p class="text-[#515151] text-right pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                                Express
+                                            </p>
+                                            <p class="text-[#515151] text-right pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                                Bank Transfer
+
+                                            </p>
+                                            <p class="text-[#515151] text-right pt-3 font-['Raleway-Medium',_sans-serif] text-[10px] font-medium ">
+                                                Proccessed
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                              </div>
+                            </div>
+                        </div>
+                      
+                    </div>
+                    
+
+
+                </main>
+            </div>
+        </div>
+
+        <script async defer src="https://buttons.github.io/buttons.js"></script>
+        <script src="https://demo.themesberg.com/windster/app.bundle.js"></script>
+
+
+
+    </div>
+
+
+</body>
+
+</html>
